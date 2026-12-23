@@ -39,12 +39,30 @@ jobs:
             -print -quit | xargs dirname)
 
           if [ -z "$PROJECT_DIR" ]; then
-            echo "ERROR: package.json not found inside ZIP"
+            echo "ERROR: package.json not found"
             exit 1
           fi
 
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
-          echo "Project found at: $PROJECT_DIR"
+          echo "Project found: $PROJECT_DIR"
+
+      - name: Fix Space Timer Plugin
+        run: |
+          FILE="$PROJECT_DIR/plugins/space-timer/android/src/main/java/app/space/study/timer/SpaceTimerPlugin.java"
+
+          if [ ! -f "$FILE" ]; then
+            echo "ERROR: SpaceTimerPlugin.java not found"
+            exit 1
+          fi
+
+          sed -i 's/call\.hasOption(/call.getData().has(/g' "$FILE"
+
+          if grep -n 'call.hasOption(' "$FILE"; then
+            echo "ERROR: hasOption was not fully replaced"
+            exit 1
+          fi
+
+          echo "Space Timer Plugin patched successfully"
 
       - name: Install dependencies
         run: |
@@ -68,7 +86,7 @@ jobs:
           cd "$PROJECT_DIR"
           npx cap sync android
 
-      - name: Build APK
+      - name: Build Android APK
         run: |
           cd "$PROJECT_DIR/android"
           chmod +x gradlew
@@ -79,3 +97,4 @@ jobs:
         with:
           name: SPACE-Android-APK
           path: ${{ env.PROJECT_DIR }}/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
