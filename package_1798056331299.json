@@ -1,0 +1,15 @@
+{
+  "name": "space-timer",
+  "version": "1.0.0",
+  "description": "Native Android foreground timer, draggable floating overlay window, AlarmManager completion receiver, and notification channel plugin for SPACE.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "capacitor": {
+    "android": {
+      "src": "android"
+    }
+  },
+  "peerDependencies": {
+    "@capacitor/core": ">=7.0.0"
+  }
+}

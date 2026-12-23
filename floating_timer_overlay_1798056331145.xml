@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/overlay_root"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/overlay_bg"
+    android:elevation="12dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="12dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="8dp">
+
+    <View
+        android:id="@+id/overlay_status_dot"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/overlay_dot" />
+
+    <LinearLayout
+        android:id="@+id/overlay_text_group"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/overlay_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxWidth="112dp"
+            android:maxLines="1"
+            android:text="FOCUS"
+            android:textAllCaps="true"
+            android:textColor="#9FE03A"
+            android:textSize="9sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.08" />
+
+        <TextView
+            android:id="@+id/overlay_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFeatureSettings="tnum"
+            android:text="50:00"
+            android:textColor="#F3F5F1"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/overlay_btn_toggle"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:layout_marginEnd="6dp"
+        android:background="@drawable/overlay_play_bg"
+        android:contentDescription="Pause or resume timer"
+        android:padding="7dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_overlay_pause" />
+
+    <ImageButton
+        android:id="@+id/overlay_btn_close"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:background="@drawable/overlay_btn_bg"
+        android:contentDescription="Close floating timer"
+        android:padding="6dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_overlay_close" />
+</LinearLayout>

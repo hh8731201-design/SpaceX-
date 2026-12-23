@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" rx="28" fill="#090B0C"/>
+  <rect x="2" y="2" width="124" height="124" rx="26" stroke="#A3E635" stroke-opacity="0.22" stroke-width="2"/>
+  <g stroke="url(#lime)" stroke-width="5.5" stroke-linecap="round">
+    <ellipse cx="64" cy="64" rx="34" ry="13"/>
+    <ellipse cx="64" cy="64" rx="34" ry="13" transform="rotate(60 64 64)"/>
+    <ellipse cx="64" cy="64" rx="34" ry="13" transform="rotate(-60 64 64)"/>
+  </g>
+  <circle cx="64" cy="64" r="6.5" fill="url(#lime)"/>
+  <defs>
+    <linearGradient id="lime" x1="30" y1="30" x2="98" y2="98" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#BEF264"/>
+      <stop offset="1" stop-color="#84CC16"/>
+    </linearGradient>
+  </defs>
+</svg>
